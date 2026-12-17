@@ -1,0 +1,391 @@
+/* Kartu Pos Liar: a field journal, not a dashboard.
+   Paper cream carries the page, deep teal is the ink, coral is reserved
+   for stamps, markers and the one number that matters: what remains. */
+:root {
+  --paper: #f4ead3;
+  --paper-light: #fbf5e4;
+  --ink: #173f35;
+  --ink-soft: #49665c;
+  --coral: #d94f26;
+  --coral-dark: #b23a18;
+  --teal: #177e70;
+  --mustard: #e9b44c;
+  --line: #d8c9a3;
+  --shadow: rgba(74, 54, 20, 0.22);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(233, 180, 76, 0.25), transparent 34rem),
+    radial-gradient(circle at 92% 90%, rgba(23, 126, 112, 0.18), transparent 30rem),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.journal {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 18px 22px 16px;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 10px;
+}
+
+.route {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coral-dark);
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4.6vw, 54px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  max-width: 640px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.stamp {
+  flex: 0 0 auto;
+  width: 104px;
+  height: 104px;
+  margin-top: 2px;
+  border: 3px solid var(--coral);
+  border-radius: 50%;
+  color: var(--coral);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  transform: rotate(9deg);
+  opacity: 0.9;
+  mask-image: radial-gradient(circle, black 82%, transparent 100%);
+}
+
+.stamp span {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+}
+
+.stamp small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.scene-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+
+.scene-tab {
+  appearance: none;
+  border: 2px solid var(--ink);
+  background: var(--paper-light);
+  color: var(--ink);
+  border-radius: 4px 14px 4px 4px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.scene-tab small {
+  display: block;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.scene-tab[aria-current="true"] {
+  background: var(--ink);
+  color: var(--paper-light);
+}
+
+.scene-tab[aria-current="true"] small { color: var(--mustard); }
+.scene-tab.done { border-color: var(--teal); }
+.scene-tab.done small::after { content: " · terkirim"; color: var(--teal); }
+
+.hud {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 2fr 0.8fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hud-cell {
+  background: var(--paper-light);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 14px 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hud-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.hud-cell strong {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  line-height: 1.05;
+}
+
+.remaining strong { color: var(--coral); font-size: 38px; }
+.hud-sub { font-size: 12px; color: var(--ink-soft); }
+
+.timer-track {
+  height: 14px;
+  margin: 7px 0 5px;
+  background: #e7dcc0;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: repeating-linear-gradient(45deg, var(--teal) 0 10px, #1d9484 10px 20px);
+  transition: width 0.25s linear;
+}
+
+.timer-fill.low { background: repeating-linear-gradient(45deg, var(--coral) 0 10px, #e86a42 10px 20px); }
+
+.cards {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.postcard {
+  margin: 0;
+  background: #fffdf6;
+  padding: 10px 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 10px 24px var(--shadow);
+}
+
+.postcard:first-child { transform: rotate(-0.35deg); }
+.postcard:last-of-type { transform: rotate(0.35deg); }
+
+.postcard figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 2px 8px;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.scene-name {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--coral-dark);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 2px;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+canvas:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.versus {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #fff7e8;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 4px 10px var(--shadow);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(23, 63, 53, 0.45);
+  border-radius: 6px;
+  z-index: 3;
+}
+
+.overlay[hidden] { display: none; }
+
+.overlay-card {
+  width: min(430px, 90%);
+  background: var(--paper-light);
+  border: 3px double var(--ink);
+  border-radius: 6px;
+  padding: 26px 30px;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1deg);
+}
+
+.overlay-kicker {
+  margin: 0;
+  color: var(--coral-dark);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.overlay-card h2 {
+  margin: 6px 0;
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.overlay-card p { color: var(--ink-soft); line-height: 1.5; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.dots { display: flex; gap: 7px; }
+
+.dot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink-soft);
+  background: transparent;
+}
+
+.dot.found {
+  background: var(--coral);
+  border-color: var(--coral-dark);
+  box-shadow: inset 0 0 0 2.5px var(--paper-light);
+}
+
+.message {
+  flex: 1 1 260px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.buttons button,
+.overlay-card button {
+  appearance: none;
+  border: 2px solid var(--ink);
+  background: var(--paper-light);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  min-height: 44px;
+}
+
+.buttons button:hover,
+.overlay-card button:hover { background: var(--mustard); }
+
+.buttons button:active,
+.overlay-card button:active { transform: translate(2px, 2px); box-shadow: none; }
+
+.buttons button[aria-pressed="true"] {
+  background: var(--teal);
+  color: #f2fffb;
+}
+
+.overlay-card button {
+  background: var(--coral);
+  border-color: var(--coral-dark);
+  color: #fff7e8;
+  font-size: 16px;
+  padding: 11px 22px;
+}
+
+.howto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .journal { padding: 14px 12px; }
+  .stamp { display: none; }
+  .hud { grid-template-columns: 1fr 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .versus { margin: -4px auto; }
+  .postcard { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-fill { transition: none; }
+  .postcard, .overlay-card, .stamp { transform: none; }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartu Pos Liar: Cari Perbedaannya</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="journal">
+  <header class="masthead">
+    <div class="title-block">
+      <p class="route">Rute lapangan: terumbu, aurora, oasis, kanopi</p>
+      <h1>Kartu Pos Liar</h1>
+      <p class="subtitle">Dua kartu dari tempat yang sama, tapi tidak pernah persis sama. Klik perbedaan di kartu mana pun.</p>
+    </div>
+    <div class="stamp" aria-hidden="true">
+      <span>POS<br>LIAR</span>
+      <small>4 kartu</small>
+    </div>
+  </header>
+
+  <nav class="scene-tabs" id="sceneTabs" aria-label="Pilih kartu"></nav>
+
+  <section class="hud" aria-label="Status permainan">
+    <div class="hud-cell remaining">
+      <span class="hud-label">Sisa perbedaan</span>
+      <strong id="remainingCount">7</strong>
+      <span class="hud-sub" id="foundCount">0 ditemukan</span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Skor</span>
+      <strong id="scoreValue">0</strong>
+      <span class="hud-sub" id="comboValue">combo x1</span>
+    </div>
+    <div class="hud-cell timer-cell">
+      <span class="hud-label">Waktu <span id="timeValue">2:30</span></span>
+      <div class="timer-track" aria-hidden="true"><div class="timer-fill" id="timerFill"></div></div>
+      <span class="hud-sub">klik meleset: waktu -5 detik</span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Petunjuk</span>
+      <strong id="hintValue">3</strong>
+      <span class="hud-sub">tombol H</span>
+    </div>
+  </section>
+
+  <section class="cards" aria-label="Dua kartu pos">
+    <figure class="postcard">
+      <figcaption><span>Kartu A</span><span class="scene-name" data-scene-name></span></figcaption>
+      <canvas id="canvasA" width="560" height="420" tabindex="0" aria-label="Kartu pos pertama. Gunakan tombol panah dan Enter, atau klik perbedaan."></canvas>
+    </figure>
+    <div class="versus" aria-hidden="true">vs</div>
+    <figure class="postcard">
+      <figcaption><span>Kartu B</span><span class="scene-name" data-scene-name></span></figcaption>
+      <canvas id="canvasB" width="560" height="420" tabindex="0" aria-label="Kartu pos kedua. Gunakan tombol panah dan Enter, atau klik perbedaan."></canvas>
+    </figure>
+    <div class="overlay" id="overlay" hidden>
+      <div class="overlay-card">
+        <p class="overlay-kicker" id="overlayKicker">Kartu terkirim</p>
+        <h2 id="overlayTitle">Semua perbedaan ketemu</h2>
+        <p id="overlayText"></p>
+        <button type="button" id="overlayButton">Kartu berikutnya</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Kontrol">
+    <div class="dots" id="progressDots" aria-label="Kemajuan perbedaan"></div>
+    <p class="message" id="message" role="status">Perhatikan detail kecil: warna, jumlah, dan benda yang hilang.</p>
+    <div class="buttons">
+      <button type="button" id="hintButton">Petunjuk (H)</button>
+      <button type="button" id="lensButton" aria-pressed="false">Kaca pembesar (L)</button>
+      <button type="button" id="pauseButton">Jeda (P)</button>
+      <button type="button" id="restartButton">Ulang kartu (R)</button>
+      <button type="button" id="soundButton" aria-pressed="true">Suara (M)</button>
+    </div>
+  </section>
+
+  <footer class="howto">
+    <span><b>Klik</b> perbedaan di salah satu kartu</span>
+    <span><b>Panah + Enter</b> untuk bidikan keyboard</span>
+    <span><b>Combo cepat</b> memberi poin lebih besar</span>
+    <span>Selesaikan 4 kartu untuk cap pos lengkap</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
